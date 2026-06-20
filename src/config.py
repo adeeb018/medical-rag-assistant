@@ -1,0 +1,7 @@
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+DOCS_DIR = BASE_DIR / "data"
+PDF_DIR = DOCS_DIR / "pdfs"
+PARSED_DIR = DOCS_DIR / "parsed"
