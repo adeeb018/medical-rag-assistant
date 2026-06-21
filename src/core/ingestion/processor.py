@@ -1,7 +1,9 @@
+from .chunker import create_chunks, process_chunks
+
 from .deduplication import remove_duplicate_pdfs
 from src.config import PDF_DIR
 from .parser import parse_pdfs
-from .clean_parsed import extract_text, normalize_text
+from .clean_parsed import normalize_docling_document
 
 def discover_pdfs():
     """
@@ -17,9 +19,9 @@ if __name__ == "__main__":
 
     unique_pdfs, duplicate_pdfs = remove_duplicate_pdfs(pdfs)
 
-    print(f"Total PDFs      : {len(pdfs)}")
-    print(f"Unique PDFs     : {len(unique_pdfs)}")
-    print(f"Duplicate PDFs  : {len(duplicate_pdfs)}")
+    # print(f"Total PDFs      : {len(pdfs)}")
+    # print(f"Unique PDFs     : {len(unique_pdfs)}")
+    # print(f"Duplicate PDFs  : {len(duplicate_pdfs)}")
     
     if duplicate_pdfs:
         print(f"Found {len(duplicate_pdfs)} duplicate PDFs:")
@@ -27,20 +29,18 @@ if __name__ == "__main__":
     
     # unique pds are parsed into docling documents
     documents = parse_pdfs(unique_pdfs)
-
+    # i=0
+    # normalize the text items in the docling documents
     for document in documents:
-        text = extract_text(document)
-        normalized_text = normalize_text(text)
+        document = normalize_docling_document(document)
 
-        print("Original Text Preview:")
-        print(text[:500])  # Print the first 500 characters of the original text
-        print("--- End of Original Preview ---\n")
+    # create chunks from the docling documents
+    all_chunks = create_chunks(documents)
+    # text-data is processed to remove unwanted headings, add heading hierarchy
+    processed_chunks = process_chunks(all_chunks)
+    
 
-        print("\n--- Normalized Text Preview ---")
-        print(normalized_text[:500])  # Print the first 500 characters of the normalized text
-        print("--- End of Preview ---\n")
 
-        break
         
 
         

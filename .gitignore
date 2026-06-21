@@ -49,3 +49,8 @@ qdrant_data/
 # Logs
 # -----------------------------------------------------------------------------
 *.log
+
+## ----------------------------------------------------------------------------
+# Jupyter Notebooks
+# test.ipynb is used for testing and debugging. It can be ignored if you don't want to track it.
+src/core/ingestion/test.ipynb

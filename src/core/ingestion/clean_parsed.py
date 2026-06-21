@@ -2,22 +2,16 @@ import re
 import unicodedata
 from docling_core.types.doc import DoclingDocument
 
-def extract_text(document: DoclingDocument) -> str:
-    """
-    Extract text from a DoclingDocument.
-
-    Markdown preserves document structure (headings, lists, tables)
-    and generally gives better RAG chunks than plain text.
-    """
-    return document.export_to_markdown()
-
 
 def normalize_text(text: str) -> str:
     """
-    Safely normalize extracted text without removing
-    any medical information.
+    Normalize text without changing its meaning.
+    Safe for medical documents.
     """
-    # Normalize Unicode (ﬁ → fi, etc.)
+    if not text:
+        return text
+
+    # Normalize Unicode (ﬁ -> fi, etc.)
     text = unicodedata.normalize("NFKC", text)
     # Normalize line endings
     text = text.replace("\r\n", "\n").replace("\r", "\n")
@@ -25,7 +19,7 @@ def normalize_text(text: str) -> str:
     text = re.sub(r"[\u200B-\u200D\uFEFF]", "", text)
     # Replace non-breaking spaces
     text = text.replace("\u00A0", " ")
-    # Normalize quotation marks
+    # Normalize quotes
     text = (
         text.replace("“", '"')
             .replace("”", '"')
@@ -43,4 +37,19 @@ def normalize_text(text: str) -> str:
     text = re.sub(r"[ ]{2,}", " ", text)
     # Collapse excessive blank lines
     text = re.sub(r"\n{3,}", "\n\n", text)
+
     return text.strip()
+
+def normalize_docling_document(document: DoclingDocument) -> DoclingDocument:
+    """
+    Normalize text items in-place inside a DoclingDocument.
+    Only TextItem objects are modified.
+    Tables, pictures, metadata and provenance remain unchanged.
+    Returns:
+        The same DoclingDocument instance for convenience.
+    """
+
+    for item in document.texts:
+        item.text = normalize_text(item.text)
+
+    return document
