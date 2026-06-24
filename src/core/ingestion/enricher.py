@@ -1,10 +1,4 @@
-from docling_core.types.doc import DocItemLabel
-
-
-def enrich_chunks(processed_chunks):
-    """
-    Build the final embedding text for every processed chunk.
-    """
+def build_chunk_text(processed_chunks, documents):
 
     enriched_chunks = []
 
@@ -12,74 +6,112 @@ def enrich_chunks(processed_chunks):
 
         chunk = processed["chunk"]
 
-        embedding_text = build_embedding_text(chunk)
+        filename = processed["metadata"]["source"]
+        heading = processed["metadata"]["heading"]
 
-        processed["embedding_text"] = embedding_text
+        document_index = documents[filename]
+
+        text = create_chunk_text(chunk,document_index)
+
+        if heading:
+            text = heading + "\n\n" + text
+
+        processed["text"] = text
 
         enriched_chunks.append(processed)
 
     return enriched_chunks
 
+def create_chunk_text(chunk, document_index):
+    """
+    Reconstruct a chunk in its original reading order.
 
-def build_embedding_text(chunk):
+    - Text is copied directly.
+    - Tables are converted to markdown (later summarized).
+
+    Returns:
+        str: Enriched text for embedding.
+    """
 
     parts = []
+
+    document = document_index["document"]
+
     for item in chunk.meta.doc_items:
+
+        label = item.label.value
         # -------------------------
         # Text
         # -------------------------
-        if item.label == DocItemLabel.TEXT:
-            parts.append(extract_text(item))
+        if label == "text":
+
+            text_item = get_text(document_index, item.self_ref)
+
+            if text_item and text_item.text:
+                text = text_item.text.strip()
+                if text:
+                    parts.append(text)
+
         # -------------------------
         # Table
         # -------------------------
-        elif item.label == DocItemLabel.TABLE:
-            parts.append(extract_table(item))
-        # -------------------------
-        # Picture
-        # -------------------------
-        elif item.label == DocItemLabel.PICTURE:
-            parts.append(extract_picture(item))
-        # -------------------------
-        # Caption
-        # -------------------------
-        elif item.label == DocItemLabel.CAPTION:
-            parts.append(extract_caption(item))
+        elif label == "table":
 
-    return "\n\n".join(
-        part.strip()
-        for part in parts
-        if part.strip()
-    )
+            table = get_table(document_index, item.self_ref)
 
-def extract_text(item):
+            if table:
+                html = table.export_to_html(document)
+
+                summary = summarize_table(html)
+
+                if summary:
+                    parts.append(summary)
+
+    return "\n\n".join(parts)
+
+
+def get_text(document_index, self_ref):
+    return document_index["texts"].get(self_ref)
+
+
+def get_table(document_index, self_ref):
+    return document_index["tables"].get(self_ref)
+
+def summarize_table(table_html: str) -> str:
     """
-    Placeholder.
+    Convert an HTML table into an embedding-friendly representation.
 
-    We'll replace this after inspecting DocItem.
+    The returned text should:
+    1. Summarize the table's purpose and key information in natural language.
+    2. Preserve the original table structure for exact value retrieval.
+
+    This function is intended to be backed by an LLM. During development,
+    it returns the original HTML unchanged.
+
+    Args:
+        table_html: HTML exported from a Docling TableItem.
+
+    Returns:
+        A formatted string containing the generated summary together with the
+        original table content.
+    """
+    return table_html
+
+def build_document_index(document):
+    """
+    Create fast lookup dictionaries for a DoclingDocument.
     """
 
-    return "[TEXT]"
+    return {
+        "document": document,
 
-def extract_table(item):
-    """
-    Placeholder.
+        "texts": {
+            item.self_ref: item
+            for item in document.texts
+        },
 
-    Later this will:
-        Table -> Markdown -> GPT Summary
-    """
-
-    return "[TABLE SUMMARY]"
-
-def extract_picture(item):
-    """
-    Placeholder.
-
-    Later this will call GPT-4.1 Vision.
-    """
-
-    return "[IMAGE SUMMARY]"
-
-def extract_caption(item):
-
-    return "[CAPTION]"
+        "tables": {
+            item.self_ref: item
+            for item in document.tables
+        },
+    }

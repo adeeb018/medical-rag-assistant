@@ -1,12 +1,14 @@
 from pathlib import Path
 
-from .enricher import enrich_chunks
+from .embedding import create_embeddings
+
+from .enricher import build_chunk_text, build_document_index
 
 from .chunker import create_chunks, get_chunk_cache_path, load_chunks, process_chunks, save_chunks
 
-from .deduplication import remove_duplicate_pdfs
+from .deduplication import deduplicate_chunks, remove_duplicate_pdfs
 from src.config import PDF_DIR
-from .parser import parse_pdf
+from .parser import load_document, parse_pdf, save_document
 from .clean_parsed import normalize_docling_document
 from transformers import AutoTokenizer
 
@@ -33,24 +35,33 @@ if __name__ == "__main__":
     # unique pds are parsed into docling documents
     # documents = parse_pdfs(unique_pdfs)
     all_processed_chunks = []
+    documents = {}
 
     for pdf_path in unique_pdfs:
         cache_path = get_chunk_cache_path(pdf_path)
 
         if cache_path.exists():
             chunks = load_chunks(cache_path)
+            document = load_document(pdf_path)
         else:
-            document = parse_pdf(pdf_path)
-            document = normalize_docling_document(document)
+            # parse_pdf saves the document in parsed folder as json
+            document, from_cache = parse_pdf(pdf_path)
+            if not from_cache:
+                document = normalize_docling_document(document)
+                save_document(document)
+    
             chunks = create_chunks(document)
             save_chunks(cache_path, chunks)
+        
+        documents[document.origin.filename] = build_document_index(document)
 
         processed_chunks = process_chunks(chunks)
         all_processed_chunks.extend(processed_chunks)
 
-    
-    
+    enriched_chunks = build_chunk_text(all_processed_chunks,documents)
 
-    
+    before = len(enriched_chunks)
 
+    unique_chunks = deduplicate_chunks(enriched_chunks)
 
+    create_embeddings(chunks=unique_chunks)

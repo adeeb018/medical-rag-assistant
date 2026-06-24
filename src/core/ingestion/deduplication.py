@@ -1,5 +1,6 @@
 from pathlib import Path
 from hashlib import sha256
+import hashlib
 from typing import List, Tuple
 
 
@@ -45,3 +46,24 @@ def remove_duplicate_pdfs(pdf_files: List[Path]) -> Tuple[List[Path], List[Path]
             unique_pdfs.append(pdf)
 
     return unique_pdfs, duplicate_pdfs
+
+
+def deduplicate_chunks(enriched_chunks):
+    seen = set()
+    unique_chunks = []
+
+    for chunk in enriched_chunks:
+
+        h = chunk_hash(chunk["text"])
+
+        if h in seen:
+            continue
+
+        seen.add(h)
+        unique_chunks.append(chunk)
+    return unique_chunks
+
+def chunk_hash(text):
+    return hashlib.sha256(
+        text.encode("utf-8")
+    ).hexdigest()

@@ -40,6 +40,7 @@ def save_chunks(path: Path, chunks: list[DocChunk]):
             ensure_ascii=False,
         )
 
+
 def load_chunks(path: Path) -> list[DocChunk]:
 
     with open(path, "r", encoding="utf-8") as f:
@@ -119,6 +120,7 @@ def process_chunks(
     It DOES NOT summarize images/tables.
     """
     processed_chunks = []
+
     for chunk in chunks:
         # -------------------------
         # Heading hierarchy
@@ -131,12 +133,6 @@ def process_chunks(
         if should_skip_chunk(chunk, heading_list, skip_headings):
             continue
         heading = " > ".join(heading_list)
-        # -------------------------
-        # Text
-        # -------------------------
-        text = chunk.text.strip()
-        if heading and not text.startswith(heading):
-            text = f"{heading}\n\n{text}"
         # -------------------------
         # Page number
         # -------------------------
@@ -159,8 +155,6 @@ def process_chunks(
             {
                 # KEEP ORIGINAL CHUNK
                 "chunk": chunk,
-                # Text that will later be enriched
-                "text": text,
                 # Metadata
                 "metadata": {
                     "source": chunk.meta.origin.filename,
