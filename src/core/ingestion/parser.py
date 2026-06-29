@@ -13,7 +13,7 @@ from src.config import PARSED_DIR
 # Configure once
 pipeline_options = PdfPipelineOptions()
 pipeline_options.do_ocr = False
-# pipeline_options.generate_picture_images = True
+# pipeline_options.generate_picture_images = False
 
 converter = DocumentConverter(
     format_options={

@@ -82,10 +82,13 @@ def create_embeddings(
 
     for idx, chunk in enumerate(chunks):
 
-        text = chunk["text"]
+        
+
+        # embedding_text = chunk["embedding_text"]
+        original_text = chunk["text"]
 
         token_count = len(
-            tokenizer.encode(text)
+            tokenizer.encode(original_text)
         )
 
         # Skip chunks exceeding model limit
@@ -94,7 +97,8 @@ def create_embeddings(
             skipped_chunks.append(
                 {
                     "tokens": token_count,
-                    "text": text,
+                    # "embedding_text": embedding_text,
+                    "text": original_text,
                     "metadata": chunk["metadata"],
                 }
             )
@@ -104,7 +108,7 @@ def create_embeddings(
 
         # Generate embedding
         embedding = model.encode(
-            text,
+            original_text,
             normalize_embeddings=True,
         ).tolist()
 
@@ -114,7 +118,8 @@ def create_embeddings(
                 id=idx,
                 vector=embedding,
                 payload={
-                    "text": text,
+                    # "embedding_text": embedding_text,
+                    "text": original_text,
                     **chunk["metadata"],
                 },
             )

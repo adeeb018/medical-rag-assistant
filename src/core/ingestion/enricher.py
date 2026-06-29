@@ -1,4 +1,8 @@
+from .table_enricher import table_enrichment
+
+i = 0
 def build_chunk_text(processed_chunks, documents):
+
 
     enriched_chunks = []
 
@@ -23,6 +27,7 @@ def build_chunk_text(processed_chunks, documents):
     return enriched_chunks
 
 def create_chunk_text(chunk, document_index):
+    global i
     """
     Reconstruct a chunk in its original reading order.
 
@@ -43,7 +48,8 @@ def create_chunk_text(chunk, document_index):
         # -------------------------
         # Text
         # -------------------------
-        if label == "text":
+        # if label == "text":
+        if label in {"text", "list_item", "section_header"}:
 
             text_item = get_text(document_index, item.self_ref)
 
@@ -56,16 +62,18 @@ def create_chunk_text(chunk, document_index):
         # Table
         # -------------------------
         elif label == "table":
-
+            
             table = get_table(document_index, item.self_ref)
 
             if table:
                 html = table.export_to_html(document)
 
-                summary = summarize_table(html)
+                summary = enrich_table(html)
 
                 if summary:
-                    parts.append(summary)
+                    i=i+1
+                    print(f"table summary appended{i}")
+                    parts.append(f"Table Summary:\n{summary}")
 
     return "\n\n".join(parts)
 
@@ -77,7 +85,7 @@ def get_text(document_index, self_ref):
 def get_table(document_index, self_ref):
     return document_index["tables"].get(self_ref)
 
-def summarize_table(table_html: str) -> str:
+def enrich_table(table_html: str) -> str:
     """
     Convert an HTML table into an embedding-friendly representation.
 
@@ -95,7 +103,8 @@ def summarize_table(table_html: str) -> str:
         A formatted string containing the generated summary together with the
         original table content.
     """
-    return table_html
+    table_str = table_enrichment(table_html)
+    return table_str
 
 def build_document_index(document):
     """

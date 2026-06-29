@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from .embedding import create_embeddings
 
 from .enricher import build_chunk_text, build_document_index
@@ -59,8 +57,6 @@ if __name__ == "__main__":
         all_processed_chunks.extend(processed_chunks)
 
     enriched_chunks = build_chunk_text(all_processed_chunks,documents)
-
-    before = len(enriched_chunks)
 
     unique_chunks = deduplicate_chunks(enriched_chunks)
 
