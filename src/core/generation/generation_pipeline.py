@@ -1,3 +1,4 @@
+from .reranker import rerank
 from src.core.retrieval import retrieve
 
 from .context_builder import build_context
@@ -28,14 +29,20 @@ def answer_question(
         limit=limit,
     )
 
-    context = build_context(results)
+    chunks = rerank(
+        query=question,
+        chunks=results,
+        top_k=8,
+    )
+
+    context = build_context(chunks)
 
     prompt = build_prompt(
         question=question,
         context=context,
     )
 
-    print(prompt)
+    # print(prompt)
 
     answer = generate_answer(prompt)
 

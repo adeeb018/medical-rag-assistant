@@ -3,7 +3,7 @@ from .search import search_qdrant
 
 def retrieve(
     query: str,
-    limit: int = 10,
+    limit: int = 20,
 ):
 
     results = search_qdrant(
@@ -24,16 +24,11 @@ def retrieve(
                     "text",
                     "",
                 ),
-                # "embedding_text": payload.get(
-                #     "embedding_text",
-                #     "",
-                #     ),
                 "metadata": {
                     key: value
                     for key, value in payload.items()
                     if key not in {
                         "text",
-                        # "embedding_text",
                     }
                 },
             }
