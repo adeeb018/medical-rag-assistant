@@ -1,4 +1,5 @@
 from pathlib import Path
+import logging
 
 from docling.document_converter import (
     DocumentConverter,
@@ -9,6 +10,8 @@ from docling.datamodel.pipeline_options import PdfPipelineOptions
 from docling_core.types.doc.document import DoclingDocument
 
 from src.config import PARSED_DIR
+
+logger = logging.getLogger(__name__)
 
 # Configure once
 pipeline_options = PdfPipelineOptions()
@@ -36,9 +39,9 @@ def parse_pdf(pdf_path: Path) -> DoclingDocument:
     PARSED_DIR.mkdir(parents=True, exist_ok=True)
     json_path = PARSED_DIR / f"{pdf_path.stem}.json"
     if json_path.exists():
-        print(f"✓ Loading parsed document: {pdf_path.name}")
+        logger.info("Loading parsed document: %s", pdf_path.name)
         return DoclingDocument.load_from_json(json_path), True
-    print(f"→ Parsing: {pdf_path.name}")
+    logger.info("Parsing PDF: %s", pdf_path.name)
     result = converter.convert(pdf_path)
 
     return result.document, False
@@ -56,7 +59,7 @@ def save_document(document: DoclingDocument):
     json_path = PARSED_DIR / f"{Path(document.origin.filename).stem}.json"
     document.save_as_json(json_path)
 
-    print(f"✓ Saved parsed document: {document.origin.filename}")
+    logger.info("Saved parsed document: %s", document.origin.filename)
 
 
 def load_document(pdf_path: Path) -> DoclingDocument:

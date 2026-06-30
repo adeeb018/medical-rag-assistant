@@ -35,6 +35,7 @@ data/parsed/*
 data/chunks/*
 data/embeddings/*
 data/table_cache/*
+data/all_pdfs/*
 
 !data/pdfs/.gitkeep
 !data/parsed/.gitkeep

@@ -12,6 +12,10 @@ from sentence_transformers import SentenceTransformer
 
 from src.config import EMBEDDING_DIR
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 COLLECTION_NAME = "medical_documents"
 MAX_TOKENS = 512
@@ -70,9 +74,7 @@ def create_embeddings(
             ),
         )
 
-        print(
-            f"Created collection: {COLLECTION_NAME}"
-        )
+        logger.info("Created Qdrant collection: %s", COLLECTION_NAME)
 
     skipped_chunks = []
     points = []
@@ -135,9 +137,7 @@ def create_embeddings(
                 points=points,
             )
 
-            print(
-                f"Uploaded {len(points)} vectors"
-            )
+            logger.info("Uploaded %d vectors", len(points))
 
             points = []
 
@@ -149,9 +149,7 @@ def create_embeddings(
             points=points,
         )
 
-        print(
-            f"Uploaded final {len(points)} vectors"
-        )
+        logger.info("Uploaded final %d vectors", len(points))
 
     # Save skipped chunks
     skipped_file = (
@@ -200,22 +198,13 @@ def create_embeddings(
             indent=2,
         )
 
-    print("\nEmbedding Complete")
-    print(
-        f"Total Chunks : {len(chunks)}"
+    logger.info(
+        "Embedding complete. Total=%d, Embedded=%d, Skipped=%d, Collection=%s",
+        len(chunks),
+        embedded_count,
+        skipped_count,
+        COLLECTION_NAME,
     )
-    print(
-        f"Embedded     : {embedded_count}"
-    )
-    print(
-        f"Skipped      : {skipped_count}"
-    )
-    print(
-        f"Collection   : {COLLECTION_NAME}"
-    )
-    print(
-        f"Skipped File : {skipped_file}"
-    )
-    print(
-        f"Stats File   : {stats_file}"
-    )
+
+    logger.info("Skipped chunks saved to %s", skipped_file)
+    logger.info("Embedding statistics saved to %s", stats_file)

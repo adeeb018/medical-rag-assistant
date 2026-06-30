@@ -1,5 +1,8 @@
 from .table_enricher import table_enrichment
 import time
+import logging
+
+logger = logging.getLogger(__name__)
 
 i = 0
 total_documents = 61
@@ -20,7 +23,8 @@ def build_chunk_text(processed_chunks, documents):
         if filename != current_document:
             current_document = filename
             document_count += 1
-            print(f"Processing document {document_count}/{total_documents}: {filename}")
+            logger.info("Processing document %d/%d: %s",document_count,
+                        total_documents,filename,)
             time.sleep(1)
         document_index = documents[filename]
 
@@ -81,7 +85,7 @@ def create_chunk_text(chunk, document_index):
 
                 if summary:
                     i=i+1
-                    print(f"table summary appended{i}")
+                    logger.debug("Added table summary #%d", i)
                     parts.append(f"Table Summary:\n{summary}")
 
     return "\n\n".join(parts)

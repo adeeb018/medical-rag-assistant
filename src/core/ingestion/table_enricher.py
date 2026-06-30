@@ -1,6 +1,9 @@
 from ollama import Client
 import httpx
 from .table_cache import load_cached_summary, save_cached_summary
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 MODEL = "llama3.2:latest"
@@ -63,17 +66,20 @@ def table_enrichment(table_html: str):
     cached = load_cached_summary(table_html)
 
     if cached:
-        print("✓ Loaded table summary from cache.")
+        logger.info("Loaded table summary from cache.")
 
         if cached["status"] == "success":
             return cached["summary"]
 
-        print(
-            f"Retrying table summarization "
-            f"(previous status: {cached['status']})"
+        logger.info(
+            "Retrying table summarization (previous status: %s)",
+            cached["status"],
         )
 
-    print(f"Generating table summary ({len(table_html):,} characters)...")
+    logger.info(
+        "Generating table summary (%d characters).",
+        len(table_html),
+    )
 
     # ------------------------------------------------------------------
     # Generate summary
@@ -106,7 +112,7 @@ def table_enrichment(table_html: str):
             status="success",
         )
 
-        print("✓ Table summary generated.")
+        logger.info("Table summary generated successfully.")
 
         return summary
 
@@ -116,7 +122,9 @@ def table_enrichment(table_html: str):
 
     except httpx.TimeoutException:
 
-        print("⚠️ Ollama timed out. Using HTML as fallback.")
+        logger.warning(
+            "Ollama request timed out. Using HTML as fallback."
+        )
 
         save_cached_summary(
             table_html=table_html,
@@ -133,7 +141,7 @@ def table_enrichment(table_html: str):
 
     except KeyboardInterrupt:
 
-        print("\nInterrupted by user.")
+        logger.info("Table summarization interrupted by user.")
 
         raise
 
@@ -144,7 +152,6 @@ def table_enrichment(table_html: str):
 
     except Exception as e:
 
-        print(f"\n❌ Table summarization failed.")
-        print(f"{type(e).__name__}: {e}")
+        logger.exception("Table summarization failed.")
 
         raise
