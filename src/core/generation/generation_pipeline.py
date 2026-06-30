@@ -8,6 +8,7 @@ from .llm import generate_answer
 
 def answer_question(
     question: str,
+    retrieved_chunks=None,
     limit: int = 20,
 ):
     """
@@ -24,18 +25,19 @@ def answer_question(
     dict
     """
 
-    results = retrieve(
-        query=question,
-        limit=limit,
-    )
+    if retrieved_chunks is None:
+        retrieved_chunks = retrieve(
+            query=question,
+            limit=limit,
+        )
 
-    chunks = rerank(
+    reranked_chunks = rerank(
         query=question,
-        chunks=results,
+        chunks=retrieved_chunks,
         top_k=8,
     )
 
-    context = build_context(chunks)
+    context = build_context(reranked_chunks)
 
     prompt = build_prompt(
         question=question,
@@ -50,5 +52,6 @@ def answer_question(
         "question": question,
         "answer": answer,
         "context": context,
-        "sources": results,
+        "retrieved": retrieved_chunks,
+        "reranked": reranked_chunks,
     }

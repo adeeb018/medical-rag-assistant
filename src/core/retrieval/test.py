@@ -2,7 +2,7 @@ from src.core.generation import answer_question
 
 
 response = answer_question(
-    question="what are the guildliness for treating asthma",
+    question="When should type 1 diabetes be suspected in adults?",
 )
 
 print("\n")
@@ -16,10 +16,10 @@ print("=" * 100)
 print("SOURCES")
 print("=" * 100)
 
-for source in response["sources"]:
+for source in response["retrieved"]:
 
     metadata = source["metadata"]
 
     print(
-        f'Page {metadata["page"]} | {metadata["heading"]}'
+        f'Page {metadata["page"]} | {metadata["source"]}'
     )
