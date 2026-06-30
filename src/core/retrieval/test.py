@@ -1,33 +1,25 @@
+from src.core.generation import answer_question
 
 
-from src.core.retrieval import retrieve
-
-results = retrieve(
-    query="Diagnostic investigations for pulmonary TB?",
-    limit=5,
+response = answer_question(
+    question="what are the guildliness for treating asthma",
 )
 
-for idx, result in enumerate(results, start=1):
+# print("\n")
+# print("=" * 100)
+# print("ANSWER")
+# print("=" * 100)
+# print(response["answer"])
 
-    print("\n")
-    print("=" * 100)
+# print("\n")
+# print("=" * 100)
+# print("SOURCES")
+# print("=" * 100)
 
-    print(
-        f"Result #{idx}"
-    )
+# for source in response["sources"]:
 
-    print(
-        f"Score: {result['score']}"
-    )
+#     metadata = source["metadata"]
 
-    print(
-        f"Metadata: {result['metadata']}"
-    )
-
-    print(
-        f"Text: {result['text'][:500]}"
-    )
-
-    # print(
-    #     f"Text: {result['embedding_text']}"
-    # )
+#     print(
+#         f'Page {metadata["page"]} | {metadata["heading"]}'
+#     )
