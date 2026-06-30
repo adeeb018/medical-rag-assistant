@@ -34,11 +34,13 @@ data/pdfs/*
 data/parsed/*
 data/chunks/*
 data/embeddings/*
+data/table_cache/*
 
 !data/pdfs/.gitkeep
 !data/parsed/.gitkeep
 !data/chunks/.gitkeep
 !data/embeddings/.gitkeep
+!data/table_cache/.gitkeep
 
 # -----------------------------------------------------------------------------
 # Qdrant

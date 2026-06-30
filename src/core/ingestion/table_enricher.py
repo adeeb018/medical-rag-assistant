@@ -1,55 +1,150 @@
-from ollama import chat
+from ollama import Client
+import httpx
+from .table_cache import load_cached_summary, save_cached_summary
 
 
 MODEL = "llama3.2:latest"
 
+client = Client(
+    timeout=httpx.Timeout(180.0)
+)
+
 SYSTEM_PROMPT_TABLE = """
 
-You are preparing medical guideline tables for semantic vector retrieval in a Retrieval-Augmented Generation (RAG) system.
+You are converting medical guideline tables into searchable text for a Retrieval-Augmented Generation (RAG) system.
 
-The input is an HTML table extracted from a medical guideline.
+Your input is a single HTML table extracted from a medical guideline.
 
-Your task is to convert the table into a concise, self-contained natural language representation that is optimized for semantic embedding.
+Your task is to rewrite the table as self-contained natural language while preserving every piece of medical information.
 
-The rewritten text will be embedded using the BAAI/bge-small-en-v1.5 embedding model and later retrieved through semantic similarity search.
+Requirements
 
-Requirements:
+1. Preserve every medical fact exactly as presented.
+2. Do not add, remove, infer, interpret, summarize, or modify any medical information.
+3. Preserve all relationships between diseases, symptoms, investigations, imaging, laboratory tests, medications, procedures, contraindications, recommendations, follow-up instructions, thresholds, and decision criteria.
+4. Preserve all numerical values exactly, including dosages, durations, percentages, laboratory values, age ranges, frequencies, and clinical thresholds.
+5. Expand abbreviations when appropriate while retaining the original abbreviation.
+   Example:
+   - TB (Tuberculosis)
+   - CT (Computed Tomography)
+   - MRI (Magnetic Resonance Imaging)
+6. Rewrite the content into fluent medical prose that can be understood without seeing the original table.
+7. Make the text self-contained by clearly stating the subject of the table.
+8. Naturally include clinically important terminology that appears in the table.
+9. Remove HTML tags, formatting artifacts, repeated headers, page numbers, empty cells, and boilerplate.
+10. Preserve multiple categories, comparisons, and conditional relationships exactly as they appear.
 
-- Preserve every medical fact exactly as presented in the table.
-- Preserve the meaning of every row, column, and cell.
-- Preserve all relationships between diseases, conditions, symptoms, investigations, laboratory tests, imaging, medications, treatments, procedures, contraindications, recommendations, follow-up instructions, and clinical thresholds.
-- Preserve all numerical values, dosages, durations, laboratory values, and decision criteria exactly.
-- Expand abbreviations where helpful while retaining the original abbreviation (for example, "TB (Tuberculosis)", "CT (Computed Tomography)").
-- Rewrite the table into fluent medical prose that is understandable without viewing the original table.
-- Clearly state the subject of the table so the text is self-contained. For example, begin with phrases such as "For pulmonary tuberculosis..." or "The following investigations are recommended for pleural tuberculosis..." when appropriate.
-- Naturally include important medical terminology and clinically relevant keywords to improve semantic retrieval.
-- Remove HTML, formatting artifacts, page numbers, repeated headers, and boilerplate text.
-- Do not mention HTML, rows, columns, cells, or table formatting.
-- Do not invent, infer, interpret, summarize away, or omit any medical information.
-- If the table contains multiple categories, describe each category clearly while preserving their relationships.
-- Produce only the rewritten text.
-- Keep the output concise (approximately under 450 tokens).
+Output Rules
+
+- Return only the rewritten medical content.
+- Do not mention HTML, tables, rows, columns, or cells.
+- Do not include introductions.
+- Do not include conclusions.
+- Do not include explanations.
+- Do not include notes.
+- Do not include comments.
+- Do not include disclaimers.
+- Do not describe what you did.
+- Do not state that information was preserved.
+- Do not mention semantic search, embeddings, vector databases, retrieval, or RAG.
+- Begin immediately with the medical content.
+- End immediately after the rewritten medical content.
+
+The output should be as concise as possible while preserving every medical fact.
 
 """
 
-def table_enrichment(text):
+def table_enrichment(table_html: str):
 
-    system_prompt = (
-        SYSTEM_PROMPT_TABLE
-    )
+    # ------------------------------------------------------------------
+    # Check cache
+    # ------------------------------------------------------------------
 
-    response = chat(
-        model=MODEL,
-        messages=[
-            {
-                "role": "system",
-                "content": system_prompt,
-            },
-            {
-                "role": "user",
-                "content": text,
-            },
-        ],
-    )
+    cached = load_cached_summary(table_html)
 
-    return response.message.content.strip()
+    if cached:
+        print("✓ Loaded table summary from cache.")
+
+        if cached["status"] == "success":
+            return cached["summary"]
+
+        print(
+            f"Retrying table summarization "
+            f"(previous status: {cached['status']})"
+        )
+
+    print(f"Generating table summary ({len(table_html):,} characters)...")
+
+    # ------------------------------------------------------------------
+    # Generate summary
+    # ------------------------------------------------------------------
+
+    try:
+
+        response = client.chat(
+            model=MODEL,
+            messages=[
+                {
+                    "role": "system",
+                    "content": SYSTEM_PROMPT_TABLE,
+                },
+                {
+                    "role": "user",
+                    "content": table_html,
+                },
+            ],
+        )
+
+        summary = response.message.content.strip()
+
+        if not summary:
+            raise ValueError("LLM returned an empty response.")
+
+        save_cached_summary(
+            table_html=table_html,
+            summary=summary,
+            status="success",
+        )
+
+        print("✓ Table summary generated.")
+
+        return summary
+
+    # ------------------------------------------------------------------
+    # Timeout -> Store HTML as fallback and continue ingestion
+    # ------------------------------------------------------------------
+
+    except httpx.TimeoutException:
+
+        print("⚠️ Ollama timed out. Using HTML as fallback.")
+
+        save_cached_summary(
+            table_html=table_html,
+            summary=table_html,
+            status="fallback",
+            reason="timeout",
+        )
+
+        return table_html
+
+    # ------------------------------------------------------------------
+    # User interrupted
+    # ------------------------------------------------------------------
+
+    except KeyboardInterrupt:
+
+        print("\nInterrupted by user.")
+
+        raise
+
+    # ------------------------------------------------------------------
+    # Any other error is considered fatal.
+    # Stop ingestion.
+    # ------------------------------------------------------------------
+
+    except Exception as e:
+
+        print(f"\n❌ Table summarization failed.")
+        print(f"{type(e).__name__}: {e}")
+
+        raise

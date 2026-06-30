@@ -1,8 +1,12 @@
 from .table_enricher import table_enrichment
+import time
 
 i = 0
+total_documents = 61
+current_document = None
+document_count = 0
 def build_chunk_text(processed_chunks, documents):
-
+    global current_document,document_count,total_documents
 
     enriched_chunks = []
 
@@ -13,6 +17,11 @@ def build_chunk_text(processed_chunks, documents):
         filename = processed["metadata"]["source"]
         heading = processed["metadata"]["heading"]
 
+        if filename != current_document:
+            current_document = filename
+            document_count += 1
+            print(f"Processing document {document_count}/{total_documents}: {filename}")
+            time.sleep(1)
         document_index = documents[filename]
 
         text = create_chunk_text(chunk,document_index)

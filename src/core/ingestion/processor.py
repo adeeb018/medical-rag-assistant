@@ -35,7 +35,10 @@ if __name__ == "__main__":
     all_processed_chunks = []
     documents = {}
 
-    for pdf_path in unique_pdfs:
+    total_pdf = len(unique_pdfs)
+
+    for index, pdf_path in enumerate(unique_pdfs, start=1):
+        print(f"Processing PDF {index}/{total_pdf}: {pdf_path.name}")
         cache_path = get_chunk_cache_path(pdf_path)
 
         if cache_path.exists():
