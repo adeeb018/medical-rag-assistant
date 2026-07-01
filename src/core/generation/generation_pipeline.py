@@ -1,3 +1,5 @@
+from .context_consolidator import consolidate_context
+
 from .reranker import rerank
 from src.core.retrieval import retrieve
 
@@ -8,7 +10,6 @@ from .llm import generate_answer
 
 def answer_question(
     question: str,
-    retrieved_chunks=None,
     limit: int = 20,
 ):
     """
@@ -24,12 +25,11 @@ def answer_question(
     -------
     dict
     """
-
-    if retrieved_chunks is None:
-        retrieved_chunks = retrieve(
+    
+    retrieved_chunks = retrieve(
             query=question,
             limit=limit,
-        )
+    )
 
     reranked_chunks = rerank(
         query=question,
@@ -37,7 +37,11 @@ def answer_question(
         top_k=8,
     )
 
-    context = build_context(reranked_chunks)
+    consolidated_chunks = consolidate_context(
+        reranked_chunks,
+    )
+
+    context = build_context(consolidated_chunks)
 
     prompt = build_prompt(
         question=question,
@@ -54,4 +58,5 @@ def answer_question(
         "context": context,
         "retrieved": retrieved_chunks,
         "reranked": reranked_chunks,
+        "consolidated": consolidated_chunks,
     }

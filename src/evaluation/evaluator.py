@@ -6,14 +6,8 @@ def evaluate_question(question_data):
 
     question = question_data["question"]
 
-    retrieved = retrieve(
-        query=question,
-        limit=20,
-    )
-
     result = answer_question(
         question,
-        retrieved_chunks=retrieved,
     )
 
     return {
@@ -24,4 +18,5 @@ def evaluate_question(question_data):
         "reranked": result["reranked"],
         "answer": result["answer"],
         "context": result["context"],
+        "consolidated": result["consolidated"], 
     }

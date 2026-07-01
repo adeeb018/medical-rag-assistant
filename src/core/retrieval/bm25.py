@@ -11,25 +11,26 @@ from .tokenizer import tokenize
 INDEX_FILE = BM25_DIR / "bm25.pkl"
 CHUNKS_FILE = BM25_DIR / "chunks.pkl"
 
+bm25 = None
+chunks = None
 
-logger.info("Loading BM25 index...")
+def load_bm25():
+    global bm25, chunks
 
-with open(
-    INDEX_FILE,
-    "rb",
-) as f:
-    bm25 = pickle.load(f)
+    if bm25 is not None:
+        return
+    logger.info("Loading BM25 index...")
 
-with open(
-    CHUNKS_FILE,
-    "rb",
-) as f:
-    chunks = pickle.load(f)
+    with open(INDEX_FILE, "rb") as f:
+        bm25 = pickle.load(f)
 
-logger.info(
-    "Loaded BM25 index with %d chunks.",
-    len(chunks),
-)
+    with open(CHUNKS_FILE, "rb") as f:
+        chunks = pickle.load(f)
+    
+    logger.info(
+        "Loaded BM25 index with %d chunks.",
+        len(chunks),
+    )
 
 
 def search_bm25(
@@ -49,6 +50,8 @@ def search_bm25(
     -------
     list[dict]
     """
+
+    load_bm25()
 
     query_tokens = tokenize(query)
 

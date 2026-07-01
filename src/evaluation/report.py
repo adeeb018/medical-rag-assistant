@@ -69,9 +69,9 @@ def append_dataset_report(
 
         f.write("\n")
 
-        f.write("Retrieved\n")
+        f.write("Reranked\n")
 
-        for chunk in result["retrieved"]:
+        for chunk in result["reranked"]:
 
             metadata = chunk["metadata"]
 
@@ -82,6 +82,28 @@ def append_dataset_report(
             )
 
         f.write("\n")
+
+        if len(result["reranked"]) != len(result["consolidated"]):
+            f.write("Context Consolidation\n")
+            f.write(
+                f"Reranked Chunks     : {len(result['reranked'])}\n"
+            )
+            f.write(
+                f"Consolidated Chunks : {len(result['consolidated'])}\n\n"
+            )
+            for chunk in result["consolidated"]:
+                if chunk.get("merged_count", 1) <= 1:
+                    continue
+                metadata = chunk["metadata"]
+
+                f.write(
+                    f"- {metadata['source']} | "
+                    f"Page {metadata['page']} | "
+                    f"Chunk {metadata['doc_chunk_index']} | "
+                    f"Heading: {metadata['heading']} | "
+                    f"{chunk['merged_count']} chunks merged\n"
+                )
+            f.write("\n")
 
         if metrics["missing"]:
 

@@ -58,7 +58,7 @@ for index, item in enumerate(dataset, start=1):
 
     metrics = retrieval_metrics(
         expected=result["expected_sources"],
-        chunks=result["retrieved"],
+        chunks=result["reranked"],
     )
 
     append_dataset_report(

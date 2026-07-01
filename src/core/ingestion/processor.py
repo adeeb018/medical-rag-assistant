@@ -4,7 +4,7 @@ from .embedding import create_embeddings
 
 from .enricher import build_chunk_text, build_document_index
 
-from .chunker import create_chunks, get_chunk_cache_path, load_chunks, process_chunks, save_chunks
+from .chunker import assign_chunk_indices, create_chunks, get_chunk_cache_path, load_chunks, process_chunks, save_chunks
 
 from .deduplication import deduplicate_chunks, remove_duplicate_pdfs
 from src.config import PDF_DIR
@@ -70,6 +70,8 @@ if __name__ == "__main__":
     enriched_chunks = build_chunk_text(all_processed_chunks,documents)
 
     unique_chunks = deduplicate_chunks(enriched_chunks)
+
+    assign_chunk_indices(unique_chunks)
 
     build_bm25_index(chunks=unique_chunks,)
 

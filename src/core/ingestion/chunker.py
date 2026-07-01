@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import re
+from collections import defaultdict
 
 from docling.chunking import HybridChunker
 from docling_core.types.doc import DocItemLabel
@@ -190,3 +191,15 @@ def is_heading_only(text):
                 return True
 
     return False
+
+def assign_chunk_indices(chunks):
+
+    counters = defaultdict(int)
+
+    for chunk in chunks:
+
+        source = chunk["metadata"]["source"]
+
+        chunk["metadata"]["doc_chunk_index"] = counters[source]
+
+        counters[source] += 1
