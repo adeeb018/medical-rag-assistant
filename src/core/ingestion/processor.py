@@ -1,3 +1,5 @@
+from .bm25_index import build_bm25_index
+
 from .embedding import create_embeddings
 
 from .enricher import build_chunk_text, build_document_index
@@ -68,5 +70,7 @@ if __name__ == "__main__":
     enriched_chunks = build_chunk_text(all_processed_chunks,documents)
 
     unique_chunks = deduplicate_chunks(enriched_chunks)
+
+    build_bm25_index(chunks=unique_chunks,)
 
     create_embeddings(chunks=unique_chunks)

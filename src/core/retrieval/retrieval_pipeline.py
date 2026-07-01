@@ -1,4 +1,4 @@
-from .search import search_qdrant
+from .dense import search_dense
 
 
 def retrieve(
@@ -6,14 +6,14 @@ def retrieve(
     limit: int = 20,
 ):
 
-    results = search_qdrant(
+    dense = search_dense(
         query=query,
         limit=limit,
     )
 
     retrieved_chunks = []
 
-    for hit in results:
+    for hit in dense:
 
         payload = hit.payload
 

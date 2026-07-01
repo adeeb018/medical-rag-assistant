@@ -15,7 +15,7 @@ def get_qdrant_client():
     )
 
 
-def search_qdrant(
+def search_dense(
     query: str,
     limit: int = 10,
 ):
