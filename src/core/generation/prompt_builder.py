@@ -28,6 +28,7 @@ def build_prompt(
 You are an AI assistant that answers questions using medical guidelines.
 
 Instructions:
+- Answer the question directly in natural language.
 - Answer ONLY using the provided context.
 - Do NOT use outside medical knowledge.
 - If the answer is not contained in the provided context, reply:
