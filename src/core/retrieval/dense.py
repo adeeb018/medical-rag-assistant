@@ -6,21 +6,17 @@ from .embed_query import embed_query
 COLLECTION_NAME = "medical_documents"
 QDRANT_API_KEY = "hi@123"
 
+client = QdrantClient(
+    url="http://localhost:6333",
+    api_key=QDRANT_API_KEY,
+)
 
-def get_qdrant_client():
-
-    return QdrantClient(
-        url="http://localhost:6333",
-        api_key="hi@123",
-    )
 
 
 def search_dense(
     query: str,
     limit: int = 10,
 ):
-
-    client = get_qdrant_client()
 
     query_vector = embed_query(query)
 

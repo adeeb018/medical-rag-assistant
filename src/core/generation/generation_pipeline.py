@@ -61,14 +61,17 @@
 #         "consolidated": consolidated_chunks,
 #     }
 
-from src.core.rag import rag_service
-
 
 def answer_question(
     question: str,
     limit: int = 20,
 ):
-    return rag_service.ask(
+    
+    from src.core.rag import RAGService
+
+    _service = RAGService()
+    
+    return _service.ask(
         question=question,
         limit=limit,
     )
