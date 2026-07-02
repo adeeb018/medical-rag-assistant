@@ -6,14 +6,11 @@ def create_report_folder(experiment: str) -> Path:
     """
     Create a timestamped folder for one evaluation run.
     """
-
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-
     folder = (
         Path("src/evaluation/reports")
         / f"{experiment}_{timestamp}"
     )
-
     folder.mkdir(
         parents=True,
         exist_ok=True,
@@ -30,11 +27,9 @@ def append_dataset_report(
     """
     Append one evaluated question to its dataset report.
     """
-
     dataset_file = (
         folder / f"{result['dataset']}.md"
     )
-
     first_write = not dataset_file.exists()
 
     with open(
@@ -44,35 +39,28 @@ def append_dataset_report(
     ) as f:
 
         if first_write:
-
             f.write(f"# {result['dataset']}\n\n")
 
         f.write("=" * 80 + "\n")
         f.write(f"Question : {result['question']}\n\n")
-
         f.write(
             f"Recall    : {metrics['recall']:.2%}\n"
         )
-
         f.write(
             f"Precision : {metrics['precision']:.2%}\n\n"
         )
-
         f.write("Expected Sources\n")
 
         for source in result["expected_sources"]:
-
             f.write(
                 f"- {source['source']} "
                 f"(Page {source['page']})\n"
             )
 
         f.write("\n")
-
         f.write("Reranked\n")
 
         for chunk in result["reranked"]:
-
             metadata = chunk["metadata"]
 
             f.write(
@@ -106,11 +94,9 @@ def append_dataset_report(
             f.write("\n")
 
         if metrics["missing"]:
-
             f.write("Missing\n")
 
             for source, page in metrics["missing"]:
-
                 f.write(
                     f"- {source} "
                     f"(Page {page})\n"
@@ -119,11 +105,9 @@ def append_dataset_report(
             f.write("\n")
 
         if metrics["extra"]:
-
             f.write("Extra\n")
 
             for source, page in metrics["extra"]:
-
                 f.write(
                     f"- {source} "
                     f"(Page {page})\n"
@@ -148,7 +132,6 @@ def update_summary(
     dataset = result["dataset"]
 
     if "overall" not in summary:
-
         summary["overall"] = {
             "questions": 0,
             "recall": 0.0,
@@ -156,11 +139,9 @@ def update_summary(
         }
 
     if "datasets" not in summary:
-
         summary["datasets"] = {}
 
     if dataset not in summary["datasets"]:
-
         summary["datasets"][dataset] = {
             "questions": 0,
             "recall": 0.0,
@@ -210,17 +191,14 @@ def save_summary(
     )
 
     for dataset, stats in sorted(summary["datasets"].items()):
-
         recall = (
             stats["recall"]
             / stats["questions"]
         )
-
         precision = (
             stats["precision"]
             / stats["questions"]
         )
-
         report.append(
             f"| {dataset} | "
             f"{stats['questions']} | "
@@ -236,20 +214,16 @@ def save_summary(
         overall["recall"]
         / overall["questions"]
     )
-
     overall_precision = (
         overall["precision"]
         / overall["questions"]
     )
-
     report.append(
         f"Average Recall : {overall_recall:.2%}"
     )
-
     report.append(
         f"Average Precision : {overall_precision:.2%}"
     )
-
     (folder / "summary.md").write_text(
         "\n".join(report),
         encoding="utf-8",

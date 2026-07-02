@@ -7,37 +7,21 @@ def _convert_dense_results(points):
     chunks = []
 
     for point in points:
-
         payload = point.payload
-
         chunks.append(
-
             {
-
                 "score": float(point.score),
-
                 "text": payload.get(
-
                     "text",
-
                     "",
-
                 ),
-
                 "metadata": {
-
                     key: value
-
                     for key, value in payload.items()
-
                     if key != "text"
-
                 },
-
             }
-
         )
-
     return chunks
 
 

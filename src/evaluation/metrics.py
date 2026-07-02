@@ -20,18 +20,11 @@ def retrieval_metrics(expected, chunks):
     extra = retrieved - expected
 
     return {
-
         "hits": len(hits),
-
         "expected": len(expected),
-
         "retrieved": len(retrieved),
-
         "recall": len(hits) / len(expected),
-
         "precision": len(hits) / len(retrieved),
-
         "missing": missing,
-
         "extra": extra,
     }

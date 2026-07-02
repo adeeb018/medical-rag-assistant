@@ -16,15 +16,11 @@ from .report import (
 dataset = load_dataset(
     "src/evaluation/questions/",
 )
-
 total_questions = len(dataset)
-
 report_folder = create_report_folder(
     experiment="baseline",
 )
-
 summary = {}
-
 overall_start = perf_counter()
 
 DEBUG_QUESTION = (
@@ -32,13 +28,6 @@ DEBUG_QUESTION = (
 )
 
 for index, item in enumerate(dataset, start=1):
-
-    # if DEBUG_QUESTION is not None:
-
-    #     if item["question"] != DEBUG_QUESTION:
-
-    #         continue
-
     if index % 10 == 0:
         print()
         print("Restarting Ollama model...")

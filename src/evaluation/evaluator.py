@@ -5,7 +5,6 @@ from src.core.generation import answer_question
 def evaluate_question(question_data):
 
     question = question_data["question"]
-
     result = answer_question(
         question,
     )
