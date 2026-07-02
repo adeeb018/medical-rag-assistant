@@ -1,7 +1,9 @@
 from sentence_transformers import CrossEncoder
 
+from src.config import RERANKER_MODEL
+
 reranker = CrossEncoder(
-    "BAAI/bge-reranker-base",
+    RERANKER_MODEL,
     trust_remote_code=True,
 )
 

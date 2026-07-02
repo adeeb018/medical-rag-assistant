@@ -1,3 +1,4 @@
+from src.config import RERANK_TOP_K, RETRIEVAL_LIMIT
 from src.core.retrieval import retrieve
 from src.core.generation.reranker import rerank
 from src.core.generation.context_consolidator import consolidate_context
@@ -14,7 +15,7 @@ class RAGService:
     def ask(
         self,
         question: str,
-        limit: int = 20,
+        limit: int = RETRIEVAL_LIMIT,
     ) -> dict:
         """
         Execute the complete RAG pipeline.
@@ -40,7 +41,7 @@ class RAGService:
         reranked_chunks = rerank(
             query=question,
             chunks=retrieved_chunks,
-            top_k=8,
+            top_k=RERANK_TOP_K,
         )
 
         consolidated_chunks = consolidate_context(

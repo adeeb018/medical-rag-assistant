@@ -62,9 +62,12 @@
 #     }
 
 
+from src.config import RETRIEVAL_LIMIT
+
+
 def answer_question(
     question: str,
-    limit: int = 20,
+    limit: int = RETRIEVAL_LIMIT,
 ):
     
     from src.core.rag import RAGService

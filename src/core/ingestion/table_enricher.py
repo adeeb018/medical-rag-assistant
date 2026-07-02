@@ -1,12 +1,11 @@
 from ollama import Client
 import httpx
+
+from src.config import LLM_MODEL
 from .table_cache import load_cached_summary, save_cached_summary
 import logging
 
 logger = logging.getLogger(__name__)
-
-
-MODEL = "llama3.2:latest"
 
 client = Client(
     timeout=httpx.Timeout(180.0)
@@ -88,7 +87,7 @@ def table_enrichment(table_html: str):
     try:
 
         response = client.chat(
-            model=MODEL,
+            model=LLM_MODEL,
             messages=[
                 {
                     "role": "system",

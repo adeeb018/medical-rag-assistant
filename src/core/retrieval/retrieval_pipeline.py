@@ -1,3 +1,5 @@
+from src.config import RETRIEVAL_LIMIT
+
 from .fusion import reciprocal_rank_fusion
 from .bm25 import search_bm25
 from .dense import search_dense
@@ -27,7 +29,7 @@ def _convert_dense_results(points):
 
 def retrieve(
     query: str,
-    limit: int = 20,
+    limit: int = RETRIEVAL_LIMIT,
 ):
     # search dense gives us points, we need to convert them to chunks
     dense_points = search_dense(

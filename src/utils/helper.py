@@ -1,5 +1,7 @@
 import subprocess
 
+from src.config import LLM_MODEL
+
 
 def restart_ollama_model():
 
@@ -7,7 +9,7 @@ def restart_ollama_model():
         [
             "ollama",
             "stop",
-            "llama3.2:latest",
+            LLM_MODEL,
         ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,

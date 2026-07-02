@@ -1,6 +1,6 @@
 from ollama import chat
 
-MODEL = "llama3.2:latest"
+from src.config import LLM_MODEL
 
 
 def generate_answer(
@@ -19,7 +19,7 @@ def generate_answer(
     """
 
     response = chat(
-        model=MODEL,
+        model=LLM_MODEL,
         messages=[
             {
                 "role": "user",

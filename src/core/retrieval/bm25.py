@@ -1,6 +1,6 @@
 import pickle
 
-from src.config import BM25_DIR
+from src.config import BM25_DIR, RETRIEVAL_LIMIT
 import logging
 
 logger = logging.getLogger(__name__)
@@ -35,7 +35,7 @@ def load_bm25():
 
 def search_bm25(
     query: str,
-    limit: int = 20,
+    limit: int = RETRIEVAL_LIMIT,
 ):
     """
     Search BM25 index.

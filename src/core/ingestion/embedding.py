@@ -10,14 +10,12 @@ from qdrant_client.models import (
 
 from sentence_transformers import SentenceTransformer
 
-from src.config import EMBEDDING_DIR
+from src.config import EMBEDDING_DIR, EMBEDDING_MODEL, QDRANT_API_KEY, QDRANT_COLLECTION, QDRANT_HOST, QDRANT_PORT
 
 import logging
 
 logger = logging.getLogger(__name__)
 
-
-COLLECTION_NAME = "medical_documents"
 MAX_TOKENS = 512
 BATCH_SIZE = 100
 
@@ -43,7 +41,7 @@ def create_embeddings(
 
     # Load embedding model
     model = SentenceTransformer(
-        "BAAI/bge-small-en-v1.5"
+        EMBEDDING_MODEL,
     )
 
     tokenizer = model.tokenizer
@@ -54,8 +52,8 @@ def create_embeddings(
 
     # Connect to Qdrant
     qdrant = QdrantClient(
-        url="http://localhost:6333",
-        api_key="hi@123",
+        url=f"http://{QDRANT_HOST}:{QDRANT_PORT}",
+        api_key=QDRANT_API_KEY,
     )
 
     # Create collection if it doesn't exist
@@ -64,17 +62,17 @@ def create_embeddings(
         for collection in qdrant.get_collections().collections
     }
 
-    if COLLECTION_NAME not in existing_collections:
+    if QDRANT_COLLECTION not in existing_collections:
 
         qdrant.create_collection(
-            collection_name=COLLECTION_NAME,
+            collection_name=QDRANT_COLLECTION,
             vectors_config=VectorParams(
                 size=vector_size,
                 distance=Distance.COSINE,
             ),
         )
 
-        logger.info("Created Qdrant collection: %s", COLLECTION_NAME)
+        logger.info("Created Qdrant collection: %s", QDRANT_COLLECTION)
 
     skipped_chunks = []
     points = []
@@ -133,7 +131,7 @@ def create_embeddings(
         if len(points) >= BATCH_SIZE:
 
             qdrant.upsert(
-                collection_name=COLLECTION_NAME,
+                collection_name=QDRANT_COLLECTION,
                 points=points,
             )
 
@@ -145,7 +143,7 @@ def create_embeddings(
     if points:
 
         qdrant.upsert(
-            collection_name=COLLECTION_NAME,
+            collection_name=QDRANT_COLLECTION,
             points=points,
         )
 
@@ -172,8 +170,8 @@ def create_embeddings(
 
     # Save statistics
     stats = {
-        "collection": COLLECTION_NAME,
-        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "collection": QDRANT_COLLECTION,
+        "embedding_model": EMBEDDING_MODEL,
         "embedding_dimension": vector_size,
         "max_tokens": MAX_TOKENS,
         "embedded": embedded_count,
@@ -203,7 +201,7 @@ def create_embeddings(
         len(chunks),
         embedded_count,
         skipped_count,
-        COLLECTION_NAME,
+        QDRANT_COLLECTION,
     )
 
     logger.info("Skipped chunks saved to %s", skipped_file)

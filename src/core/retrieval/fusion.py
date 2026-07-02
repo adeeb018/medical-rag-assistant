@@ -1,10 +1,12 @@
 from collections import defaultdict
 
+from src.config import RRF_K
+
 
 def reciprocal_rank_fusion(
     dense_chunks: list,
     bm25_chunks: list,
-    k: int = 60,
+    k: int = RRF_K,
 ):
     """
     Reciprocal Rank Fusion.

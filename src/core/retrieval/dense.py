@@ -1,13 +1,11 @@
 from qdrant_client import QdrantClient
 
+from src.config import QDRANT_API_KEY, QDRANT_COLLECTION, QDRANT_HOST, QDRANT_PORT
+
 from .embed_query import embed_query
 
-
-COLLECTION_NAME = "medical_documents"
-QDRANT_API_KEY = "hi@123"
-
 client = QdrantClient(
-    url="http://localhost:6333",
+    url=f"http://{QDRANT_HOST}:{QDRANT_PORT}",
     api_key=QDRANT_API_KEY,
 )
 
@@ -21,7 +19,7 @@ def search_dense(
     query_vector = embed_query(query)
 
     response = client.query_points(
-        collection_name=COLLECTION_NAME,
+        collection_name=QDRANT_COLLECTION,
         query=query_vector,
         limit=limit,
         with_payload=True,

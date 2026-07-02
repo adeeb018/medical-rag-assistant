@@ -1,7 +1,7 @@
 from sentence_transformers import SentenceTransformer
 
+from src.config import EMBEDDING_MODEL
 
-MODEL_NAME = "BAAI/bge-small-en-v1.5"
 _model = None
 
 
@@ -10,7 +10,7 @@ def get_model():
 
     if _model is None:
         _model = SentenceTransformer(
-            MODEL_NAME
+            EMBEDDING_MODEL
         )
 
     return _model
