@@ -2,10 +2,18 @@ from sentence_transformers import CrossEncoder
 
 from src.config import RERANKER_MODEL
 
-reranker = CrossEncoder(
-    RERANKER_MODEL,
-    trust_remote_code=True,
-)
+_reranker = None
+
+def get_reranker():
+    global _reranker
+
+    if _reranker is None:
+        _reranker = CrossEncoder(
+            RERANKER_MODEL,
+            trust_remote_code=True,
+        )
+
+    return _reranker
 
 
 def rerank(query: str, chunks: list, top_k: int = 10):
@@ -28,6 +36,8 @@ def rerank(query: str, chunks: list, top_k: int = 10):
         (query, chunk["text"])
         for chunk in chunks
     ]
+
+    reranker = get_reranker()
 
     scores = reranker.predict(pairs)
 

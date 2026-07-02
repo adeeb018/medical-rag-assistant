@@ -1,16 +1,12 @@
 from fastapi import APIRouter
-
-from src.api.schemas import (
+from ..schemas import (
     AskRequest,
     AskResponse,
     Source,
 )
-
 from src.core.rag import RAGService
 
-
 router = APIRouter()
-
 rag_service = RAGService()
 
 
@@ -18,22 +14,16 @@ rag_service = RAGService()
     "/ask",
     response_model=AskResponse,
 )
-def ask(
-    request: AskRequest,
-):
-
+def ask(request: AskRequest):
     result = rag_service.ask(
         question=request.question,
     )
 
     sources = []
-
     seen = set()
 
     for chunk in result["consolidated"]:
-
         metadata = chunk["metadata"]
-
         key = (
             metadata["source"],
             metadata["page"],
@@ -44,7 +34,6 @@ def ask(
             continue
 
         seen.add(key)
-
         sources.append(
             Source(
                 source=metadata["source"],

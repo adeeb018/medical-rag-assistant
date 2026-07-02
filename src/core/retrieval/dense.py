@@ -9,6 +9,9 @@ client = QdrantClient(
     api_key=QDRANT_API_KEY,
 )
 
+def get_client():
+    client.get_collections()
+    return client
 
 
 def search_dense(
