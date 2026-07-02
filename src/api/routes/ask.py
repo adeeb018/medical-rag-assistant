@@ -1,3 +1,5 @@
+from time import perf_counter
+
 from fastapi import APIRouter
 from ..schemas import (
     AskRequest,
@@ -5,6 +7,9 @@ from ..schemas import (
     Source,
 )
 from src.core.rag import RAGService
+import logging
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 rag_service = RAGService()
@@ -15,6 +20,9 @@ rag_service = RAGService()
     response_model=AskResponse,
 )
 def ask(request: AskRequest):
+
+    start = perf_counter()
+
     result = rag_service.ask(
         question=request.question,
     )
@@ -41,6 +49,12 @@ def ask(request: AskRequest):
                 heading=metadata["heading"],
             )
         )
+    total_time = perf_counter() - start
+    logger.info(
+        'Question="%s" answered in %.2f s',
+        request.question,
+        total_time,
+    )
 
     return AskResponse(
         answer=result["answer"],
