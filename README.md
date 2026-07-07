@@ -324,7 +324,3 @@ uv run -m src.evaluation.run
 - Monitoring and metrics
 
 ---
-
-## License
-
-This project is licensed under the MIT License.
