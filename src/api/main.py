@@ -20,6 +20,15 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Medical RAG Assistant",
     version="1.0.0",
+    description="""
+        Retrieve answers from medical guidelines using a hybrid RAG pipeline.
+        Pipeline:
+        - Dense Retrieval (Sentence Transformers)
+        - BM25 Retrieval
+        - Reciprocal Rank Fusion (RRF)
+        - Cross-Encoder Re-ranking
+        - Ollama LLM Generation
+        """,
     lifespan=lifespan,
 )
 
