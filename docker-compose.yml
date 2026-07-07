@@ -4,6 +4,8 @@ services:
     container_name: medical-rag-backend
     ports:
       - "8000:8000"
+    volumes:
+      - ./hf_cache:/root/.cache/huggingface
     env_file:
       - .env.docker
     depends_on:
@@ -17,6 +19,8 @@ services:
       - "6334:6334" # gRPC API
     volumes:
       - ./qdrant_data:/qdrant/storage
+    env_file:
+      - .env.docker
     environment:
       - QDRANT__SERVICE__API_KEY=${QDRANT_API_KEY}
     restart: unless-stopped
