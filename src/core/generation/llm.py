@@ -1,6 +1,17 @@
-from ollama import chat
+from ollama import Client
 
-from src.config import LLM_MODEL
+from src.config import (LLM_MODEL, OLLAMA_HOST)
+
+_client = None
+
+def get_ollama_client():
+    global _client
+    if _client is None:
+        _client = Client(
+            host=OLLAMA_HOST,
+        )
+        _client.ps()
+    return _client
 
 
 def generate_answer(
@@ -17,8 +28,9 @@ def generate_answer(
     -------
     str
     """
+    client = get_ollama_client()
 
-    response = chat(
+    response = client.chat(
         model=LLM_MODEL,
         messages=[
             {

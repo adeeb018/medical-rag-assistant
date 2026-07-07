@@ -27,7 +27,8 @@ def build_bm25_index(chunks: list[dict]):
     chunks : list[dict]
         Processed chunks after enrichment.
     """
-
+    
+    logger.info(f"bm25 chunk info : {chunks[0]}")
     if not chunks:
         raise ValueError(
             "No chunks provided for BM25 indexing."
@@ -54,13 +55,22 @@ def build_bm25_index(chunks: list[dict]):
             f,
         )
 
+    # Keep only the data required during retrieval
+    retrieval_chunks = [
+        {
+            "text": chunk["text"],
+            "metadata": chunk["metadata"],
+        }
+        for chunk in chunks
+    ]
+
     with open(
         CHUNKS_FILE,
         "wb",
     ) as f:
 
         pickle.dump(
-            chunks,
+            retrieval_chunks,
             f,
         )
 
