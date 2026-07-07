@@ -8,6 +8,8 @@ services:
       - ./hf_cache:/root/.cache/huggingface
     env_file:
       - .env.docker
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       - qdrant
     restart: unless-stopped

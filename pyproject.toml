@@ -15,7 +15,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-cpu = ["torch"]
+cpu = ["torch","torchvision",]
+
 
 [dependency-groups]
 ingest = [
@@ -28,6 +29,9 @@ dev = [
 [tool.uv.sources]
 torch = [
   { index = "pytorch-cpu", extra = "cpu" },
+]
+torchvision = [
+    { index = "pytorch-cpu", extra = "cpu" },
 ]
 
 [[tool.uv.index]]
