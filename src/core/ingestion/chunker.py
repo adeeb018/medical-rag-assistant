@@ -1,5 +1,7 @@
 import json
 from pathlib import Path
+import re
+from collections import defaultdict
 
 from docling.chunking import HybridChunker
 from docling_core.types.doc import DocItemLabel
@@ -166,3 +168,38 @@ def process_chunks(
         )
 
     return processed_chunks
+
+def is_heading_only(text):
+    text = text.strip()
+
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+
+    # Very few lines
+    if len(lines) <= 3:
+
+        joined = " ".join(lines)
+
+        # Contains almost no sentence punctuation
+        if "." not in joined:
+
+            # Looks like recommendation heading
+            if re.search(r"Recommendation[s]?\s+\d", joined):
+                return True
+
+            # Very short
+            if len(joined.split()) < 15:
+                return True
+
+    return False
+
+def assign_chunk_indices(chunks):
+
+    counters = defaultdict(int)
+
+    for chunk in chunks:
+
+        source = chunk["metadata"]["source"]
+
+        chunk["metadata"]["doc_chunk_index"] = counters[source]
+
+        counters[source] += 1

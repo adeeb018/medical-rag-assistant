@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "question": "Who is the acute heart failure guideline intended for?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 4,
+        "heading": "Who is it for?"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "question": "What are the key priorities for implementing the acute heart failure guideline?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 7,
+        "heading": "Key priorities for implementation"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "question": "How should acute heart failure be diagnosed and assessed?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 10,
+        "heading": "Diagnosis, assessment and monitoring"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "question": "What investigations are recommended for suspected acute heart failure?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 10,
+        "heading": "Diagnosis, assessment and monitoring"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "question": "What pharmacological treatment is recommended for acute heart failure?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 10,
+        "heading": "Initial pharmacological treatment"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "question": "What non-pharmacological treatment is recommended for acute heart failure?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 12,
+        "heading": "Initial non-pharmacological treatment"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "question": "How should patients be managed after stabilisation from acute heart failure?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 12,
+        "heading": "Treatment after stabilisation"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "question": "When should valvular surgery or percutaneous intervention be considered in acute heart failure?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 13,
+        "heading": "Valvular surgery and percutaneous intervention"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "question": "When are mechanical assist devices recommended for acute heart failure?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 13,
+        "heading": "Mechanical assist devices"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "question": "What recommendations are made for monitoring patients with acute heart failure?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 10,
+        "heading": "Diagnosis, assessment and monitoring"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "question": "What organisational recommendations are included for acute heart failure care?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 9,
+        "heading": "Organisation of care"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "question": "What research recommendations are identified in the acute heart failure guideline?",
+    "expected_sources": [
+      {
+        "source": "acute-heart-failure-diagnosis-and-management-pdf-35109817738693.pdf",
+        "page": 15,
+        "heading": "Recommendations for research"
+      }
+    ]
+  }
+]

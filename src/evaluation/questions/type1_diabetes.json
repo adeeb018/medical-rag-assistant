@@ -1,0 +1,172 @@
+[
+  {
+    "id": 1,
+    "question": "Who is the type 1 diabetes guideline intended for?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 5,
+        "heading": "Who is it for?"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "question": "How should type 1 diabetes be diagnosed in adults?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 6,
+        "heading": "Diagnosis and early care plan"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "question": "When should type 1 diabetes be suspected in adults?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 6,
+        "heading": "Diagnosis and early care plan"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "question": "Should serum C-peptide testing be routinely used to diagnose type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 7,
+        "heading": "Diagnosis and early care plan"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "question": "What education should adults receive after being diagnosed with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 12,
+        "heading": "Education and information"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "question": "What dietary advice is recommended for adults with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 13,
+        "heading": "Dietary management"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "question": "What insulin regimen is recommended for adults with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 24,
+        "heading": "Insulin therapy"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "question": "How should blood glucose be monitored in adults with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 17,
+        "heading": "Blood glucose management"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "question": "What is recommended for continuous glucose monitoring in adults with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 18,
+        "heading": "Continuous glucose monitoring"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "question": "How should hypoglycaemia be managed in adults with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 30,
+        "heading": "Hypoglycaemia awareness and management"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "question": "How should diabetic ketoacidosis be prevented in adults with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 33,
+        "heading": "Ketone monitoring and managing diabetic ketoacidosis"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "question": "What routine care is recommended for adults with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 10,
+        "heading": "Support and individualised care"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "question": "What cardiovascular risk reduction strategies are recommended for adults with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 35,
+        "heading": "Control of cardiovascular risk"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "question": "How should diabetic kidney disease be monitored in adults with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 41,
+        "heading": "Diabetic kidney disease"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "question": "What follow-up and annual review are recommended for adults with type 1 diabetes?",
+    "expected_sources": [
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 11,
+        "heading": "Support and individualised care"
+      },
+      {
+        "source": "diabetes-dignose.pdf",
+        "page": 12,
+        "heading": "Education and information"
+      }
+    ]
+  }
+]

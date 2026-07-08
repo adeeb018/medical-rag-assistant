@@ -1,16 +1,22 @@
-from pathlib import Path
+from .bm25_index import build_bm25_index
 
 from .embedding import create_embeddings
 
 from .enricher import build_chunk_text, build_document_index
 
-from .chunker import create_chunks, get_chunk_cache_path, load_chunks, process_chunks, save_chunks
+from .chunker import assign_chunk_indices, create_chunks, get_chunk_cache_path, load_chunks, process_chunks, save_chunks
 
 from .deduplication import deduplicate_chunks, remove_duplicate_pdfs
 from src.config import PDF_DIR
 from .parser import load_document, parse_pdf, save_document
 from .clean_parsed import normalize_docling_document
 from transformers import AutoTokenizer
+from src.utils.logger import setup_logging
+
+setup_logging()
+import logging
+
+logger = logging.getLogger(__name__)
 
 tokenizer = AutoTokenizer.from_pretrained("sentence-transformers/all-MiniLM-L6-v2")
 # tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-base-en-v1.5")
@@ -29,15 +35,18 @@ if __name__ == "__main__":
     unique_pdfs, duplicate_pdfs = remove_duplicate_pdfs(pdfs)
     
     if duplicate_pdfs:
-        print(f"Found {len(duplicate_pdfs)} duplicate PDFs:")
-        print("skipping duplicate files:")
+        logger.warning("Found %d duplicate PDFs.", len(duplicate_pdfs))
+        logger.warning("Skipping duplicate files.")
     
     # unique pds are parsed into docling documents
     # documents = parse_pdfs(unique_pdfs)
     all_processed_chunks = []
     documents = {}
 
-    for pdf_path in unique_pdfs:
+    total_pdf = len(unique_pdfs)
+
+    for index, pdf_path in enumerate(unique_pdfs, start=1):
+        logger.info("Processing PDF %d/%d: %s",index,total_pdf,pdf_path.name,)
         cache_path = get_chunk_cache_path(pdf_path)
 
         if cache_path.exists():
@@ -60,8 +69,10 @@ if __name__ == "__main__":
 
     enriched_chunks = build_chunk_text(all_processed_chunks,documents)
 
-    before = len(enriched_chunks)
-
     unique_chunks = deduplicate_chunks(enriched_chunks)
+
+    assign_chunk_indices(unique_chunks)
+
+    build_bm25_index(chunks=unique_chunks,)
 
     create_embeddings(chunks=unique_chunks)
